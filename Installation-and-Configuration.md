@@ -44,6 +44,7 @@ All tunables live in `.env`, copied from `.env.example`:
 | `VECTOR_DB_PATH` | `./data/chroma` | Chroma vector store location. |
 | `MAX_QUESTIONS` | unset (commented out) | See note below. |
 | `TOP_K_RETRIEVAL` | `5` | Chunks retrieved per question-generation query. |
+| `MAX_RETRIEVAL_DISTANCE` | `0.85` | Drops a retrieved chunk past this distance from the query; a question left with nothing well-grounded is skipped rather than asked anyway. Set from real session data, not a guess, see Design Docs Index. |
 | `MAX_FILES` | `500` | File cap per repo, with directory-stratified sampling above it. |
 | `TEST_FILE_QUOTA_PCT` | `10` | Guaranteed share of sampled files that are tests. |
 | `MAX_FOLLOWUP_DEPTH` | `1` | How many follow-ups a weak answer can trigger. |

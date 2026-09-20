@@ -47,8 +47,18 @@ viva serve [--host 127.0.0.1] [--port 8000]
 ```
 
 Open `http://127.0.0.1:8000` for a browser page that starts/resumes
-sessions, answers questions live, and views reports. See
+sessions, answers questions live, and views reports. The default
+`--host 127.0.0.1` needs nothing else, it's a local single-user tool
+with the same trust boundary the CLI itself already has. See
 [`docs/system-design/15-phase-10-web-ui-design.md`](https://github.com/Dhruv0306/viva-cli/blob/main/docs/system-design/15-phase-10-web-ui-design.md).
+
+Binding to any other address (`--host 0.0.0.0`, to reach it from
+another device on your network) is different: `viva serve` prints an
+access token at startup, and every `/api/*` request needs it from then
+on. The printed link already carries `?token=...` and works as-is; a
+different browser or device needs the token added as a query parameter
+(`?token=<token>`) or an `X-Viva-Token` header, or it gets `401`. See
+[`docs/system-design/21-phase-15-serve-authentication-design.md`](https://github.com/Dhruv0306/viva-cli/blob/main/docs/system-design/21-phase-15-serve-authentication-design.md).
 
 ## Voice mode
 

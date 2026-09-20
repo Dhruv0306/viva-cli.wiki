@@ -30,6 +30,12 @@ Components never call each other directly. The Orchestrator mediates
 everything through the Session Store, which keeps each stage
 independently testable and makes crash recovery close to free.
 
+viva room's `/api/*` routes sit in front of the same Orchestrator the
+CLI calls directly, gated by a shared-secret access token whenever
+`viva serve` is bound to a non-loopback address (unauthenticated on the
+default loopback bind). See [CLI Commands](CLI-Commands) for the token
+flow.
+
 ## Session state machine
 
 ```

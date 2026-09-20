@@ -35,14 +35,16 @@ back to them rather than duplicating their full content.
 
 ## Project status
 
-Phases 0 through 13 are implemented (walking skeleton through
-architecture-tier questions), covering the full pipeline, the timed
-session loop, grounded evaluation, reporting, a browser UI ("viva
-room"), voice I/O in both the CLI and browser, and category-spread
-architecture-tier questions with duration-scaled budgeting. See
+Phases 0 through 17 are implemented (walking skeleton through CLI
+logging hygiene), covering the full pipeline, the timed session loop,
+grounded evaluation, reporting, a browser UI ("viva room") with
+token-based access for non-local binds, voice I/O in both the CLI and
+browser, category-spread architecture-tier questions with
+duration-scaled budgeting, a retrieval-quality distance filter, and an
+instruction-injection boundary on every LLM system prompt. See
 [Roadmap and Phases](Roadmap-and-Phases) for the phase-by-phase
 breakdown and the [CHANGELOG](https://github.com/Dhruv0306/viva-cli/blob/main/CHANGELOG.md)
-for what shipped in each release.
+for what shipped in each release (currently v0.3.0).
 
 Early build stage. Not yet ready for general use, and no license has
 been chosen yet.

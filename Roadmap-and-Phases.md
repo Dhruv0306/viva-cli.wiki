@@ -6,7 +6,7 @@ Full changelog by release:
 [`CHANGELOG.md`](https://github.com/Dhruv0306/viva-cli/blob/main/CHANGELOG.md).
 
 Each phase is independently testable and produces a working, demoable
-slice. Phases 0 through 13 are implemented as of this writing.
+slice. Phases 0 through 17 are implemented as of this writing.
 
 | Phase | What it added |
 |---|---|
@@ -24,6 +24,10 @@ slice. Phases 0 through 13 are implemented as of this writing.
 | 11 | Voice I/O (CLI): faster-whisper + Piper, opt-in via `VOICE_ENABLED`. |
 | 12 | Web voice I/O: the same voice mode inside viva room, per-browser-session toggle. |
 | 13 | Architecture-tier questions: the `architecture` category split into an extensible topic set (overview, pipeline, security, integration, concurrency), asked ahead of other categories, with a duration-scaled question budget. |
+| 14 | Security fixes: a `git clone` URL-scheme/host validation gap that could reach an unrestricted git transport or leak `GITHUB_TOKEN` to the wrong host, a stored XSS in the session list, a `duration_minutes` validation bug. |
+| 15 | `viva serve` authentication: a shared-secret access token required on every `/api/*` request once bound to a non-loopback address. |
+| 16 | Grading integrity: a retrieval-quality distance filter that skips a question rather than asking one grounded in weakly-relevant code, and an instruction-injection boundary on all four LLM system prompts. |
+| 17 | CLI logging hygiene: `httpx`/`httpcore` and the retrieval-quality log line moved off the live session terminal, into a per-day log file with 3-day retention. |
 
 ## Principles behind the plan
 
